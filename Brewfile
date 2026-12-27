@@ -77,6 +77,7 @@ brew "yarn"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Fish shell like syntax highlighting for zsh
+brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # prettier, on SPEED!
 brew "fsouza/prettierd/prettierd"

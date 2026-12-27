@@ -1,78 +1,104 @@
+# ~/.zshrc: interactive shells only. Homebrew's PATH is set in ~/.zprofile.
+
+# ── Environment ──────────────────────────────────────────────────────────────
+export EDITOR=nvim
+export VISUAL=$EDITOR
 export CLICOLOR=1
 
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+export BUN_INSTALL="$HOME/.bun"
+export PNPM_HOME="$HOME/Library/pnpm"
+export NVM_DIR="$HOME/.nvm"
 
+# Earlier entries win. (N/) skips folders that don't exist; (nOn[1]) picks the
+# newest installed node.
+typeset -U path PATH
+path=(
+  $PNPM_HOME(N/)
+  $BUN_INSTALL/bin(N/)
+  $HOME/.local/bin(N/)
+  $NVM_DIR/versions/node/*/bin(N/nOn[1])
+  $path
+)
 
+# ── History ──────────────────────────────────────────────────────────────────
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt INC_APPEND_HISTORY    # save each command immediately, not on exit
+setopt HIST_IGNORE_ALL_DUPS  # keep only the latest copy of a command
+setopt HIST_IGNORE_SPACE     # commands starting with a space aren't saved
+setopt HIST_REDUCE_BLANKS
 
-# Basic auto/tab complete:
-autoload -U compinit
-zstyle ':completion:*' menu select
+# ── Completion ───────────────────────────────────────────────────────────────
 zmodload zsh/complist
-compinit
-_comp_options+=(globdots)		# Include hidden files.
+autoload -Uz compinit
+# Full check once a day; use the cached list otherwise.
+() {
+  local fresh=(~/.zcompdump(N.mh-24))
+  if (( $#fresh )); then compinit -C; else compinit; touch ~/.zcompdump; fi
+}
+_comp_options+=(globdots)                            # include hidden files
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list '' 'm:{a-z}={A-Z}'  # lowercase also matches uppercase
 
-# vi mode
+[[ -s $BUN_INSTALL/_bun ]] && source $BUN_INSTALL/_bun
+
+# ── Vi mode ──────────────────────────────────────────────────────────────────
 bindkey -v
-export KEYTIMEOUT=1
-
-# Use vim keys in tab complete menu:
-bindkey -M menuselect 'h' vi-backward-char
-bindkey -M menuselect 'k' vi-up-line-or-history
-bindkey -M menuselect 'l' vi-forward-char
-bindkey -M menuselect 'j' vi-down-line-or-history
+KEYTIMEOUT=1
 bindkey -v '^?' backward-delete-char
 
-# Change cursor shape for different vi modes.
-function zle-keymap-select {
-  if [[ ${KEYMAP} == vicmd ]] ||
-     [[ $1 = 'block' ]]; then
-    echo -ne '\e[1 q'
-  elif [[ ${KEYMAP} == main ]] ||
-       [[ ${KEYMAP} == viins ]] ||
-       [[ ${KEYMAP} = '' ]] ||
-       [[ $1 = 'beam' ]]; then
-    echo -ne '\e[5 q'
-  fi
-}
-zle -N zle-keymap-select
-zle-line-init() {
-    zle -K viins # initiate `vi insert` as keymap (can be removed if `bindkey -V` has been set elsewhere)
-    echo -ne "\e[5 q"
-}
-zle -N zle-line-init
-echo -ne '\e[5 q' # Use beam shape cursor on startup.
-preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
+# hjkl in the completion menu
+bindkey -M menuselect 'h' vi-backward-char
+bindkey -M menuselect 'j' vi-down-line-or-history
+bindkey -M menuselect 'k' vi-up-line-or-history
+bindkey -M menuselect 'l' vi-forward-char
 
-# Edit line in vim with ctrl-e:
-autoload edit-command-line; zle -N edit-command-line
+# ctrl-e: edit the current command in $EDITOR
+autoload -Uz edit-command-line
+zle -N edit-command-line
 bindkey '^e' edit-command-line
 
+# Cursor: block in normal mode, beam in insert mode
+_cursor_block() { print -n '\e[1 q' }
+_cursor_beam()  { print -n '\e[5 q' }
+zle-keymap-select() { [[ $KEYMAP == vicmd ]] && _cursor_block || _cursor_beam }
+zle-line-init()     { _cursor_beam }
+zle -N zle-keymap-select
+zle -N zle-line-init
+autoload -Uz add-zsh-hook
+add-zsh-hook preexec _cursor_beam
+
+# ── Tools ────────────────────────────────────────────────────────────────────
+# fzf: ctrl-r history, ctrl-t files, alt-c cd. Uses fd to list files.
+export FZF_DEFAULT_COMMAND='fd --hidden --strip-cwd-prefix --exclude .git'
+export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+export FZF_ALT_C_COMMAND='fd --type=d --hidden --strip-cwd-prefix --exclude .git'
+_fzf_compgen_path() { fd --hidden --exclude .git . "$1" }
+_fzf_compgen_dir()  { fd --type=d --hidden --exclude .git . "$1" }
+
+source <(fzf --zsh)
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
 
-# Set up fzf key bindings and fuzzy completion
-eval "$(fzf --zsh)"
-
-# -- Use fd instead of fzf --
-export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git"
-
-# Use fd (https://github.com/sharkdp/fd) for listing path candidates.
-# - The first argument to the function ($1) is the base path to start traversal
-# - See the source code (completion.{bash,zsh}) for the details.
-_fzf_compgen_path() {
-  fd --hidden --exclude .git . "$1"
+# nvm is slow to load, so wait until it's first used. node is already on PATH.
+nvm() {
+  unfunction nvm
+  source $NVM_DIR/nvm.sh
+  [[ -s $NVM_DIR/bash_completion ]] && source $NVM_DIR/bash_completion
+  nvm "$@"
 }
 
-# Use fd to generate the list for directory completion
-_fzf_compgen_dir() {
-  fd --type=d --hidden --exclude .git . "$1"
-}
+# ── Aliases ──────────────────────────────────────────────────────────────────
+alias ls='eza -la --git'
+alias cat='bat'
+alias lg='lazygit'
+alias zz='zen run'
 
-alias ls="eza -la --color=always --git"
-alias lg=lazygit
+# ── Autosuggestions: right arrow accepts, ctrl-f accepts one word ────────────
+ZSH_AUTOSUGGEST_MANUAL_REBIND=1  # skips re-wrapping widgets on every prompt
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+bindkey -M viins '^f' forward-word
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# ── Syntax highlighting (must stay last) ─────────────────────────────────────
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
