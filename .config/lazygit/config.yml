@@ -1,0 +1,5 @@
+# Show diffs with delta. Theme and line numbers come from ~/.gitconfig.
+git:
+  diffRenderers:
+    - colorArg: always
+      command: delta --paging=never
