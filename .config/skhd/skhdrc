@@ -30,6 +30,12 @@ shift + alt - t : yabai -m window --toggle float --grid 4:4:1:1:2:2
 # maximize a window
 shift + alt - m : yabai -m window --toggle zoom-fullscreen
 
+# resize: move the window's edge left / down / up / right
+ctrl + shift - h : yabai -m window --resize right:-50:0 || yabai -m window --resize left:-50:0
+ctrl + shift - j : yabai -m window --resize bottom:0:50 || yabai -m window --resize top:0:50
+ctrl + shift - k : yabai -m window --resize bottom:0:-50 || yabai -m window --resize top:0:-50
+ctrl + shift - l : yabai -m window --resize right:50:0 || yabai -m window --resize left:50:0
+
 # balance out tree of windows (resize to occupy same area)
 shift + alt - e : yabai -m space --balance
 
@@ -101,6 +107,7 @@ fn - j : skhd -k "down"
 fn - k : skhd -k "up"
 fn - l : skhd -k "right";
 
+# Apps not installed right now are commented out; remove the # to use them again.
 # cmd - return : open -na /Applications/WezTerm.app
 # shift + alt - 0x2A : open -na /Applications/WezTerm.app;               # 0x2A => \
 shift + alt - j : open -a "Google Chrome"
@@ -108,8 +115,8 @@ shift + alt - k : open -a /Applications/Ghostty.app
 shift + alt - l : open -a messages;
 shift + alt - 0x29 : open -a spotify
 shift + alt - c : open -a zed
-shift + alt - i : open -a /Applications/Notion.app;
-shift + alt - o : open -a /Applications/Microsoft\ Outlook.app;      # 0x29 => ;
+# shift + alt - i : open -a /Applications/Notion.app;
+# shift + alt - o : open -a /Applications/Microsoft\ Outlook.app;      # 0x29 => ;
 shift + alt - d : open -a /Applications/Discord.app;
-shift + alt - a : open -a /Applications/Slack.app;
-shift + alt - f : open -a /Applications/Figma.app;
+# shift + alt - a : open -a /Applications/Slack.app;
+# shift + alt - f : open -a /Applications/Figma.app;

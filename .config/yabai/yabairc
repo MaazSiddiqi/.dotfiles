@@ -35,6 +35,10 @@ yabai -m mouse_drop_action swap
 # disable specific apps
 yabai -m rule --add app="^System Settings$" manage=off
 yabai -m rule --add app="^Calculator$" manage=off
+yabai -m rule --add app="^Raycast$" manage=off
+yabai -m rule --add app="^1Password$" manage=off
+yabai -m rule --add app="^IINA$" manage=off
+yabai -m rule --add app="^Finder$" title="(Copy|Move|Info|Connect)" manage=off
 
 # set mouse interaction modifier key (default: fn)
 yabai -m config mouse_modifier fn
