@@ -94,31 +94,6 @@ map("i", ";", ";<c-g>u")
 -- better indenting
 map("v", "<", "<gv")
 map("v", ">", ">gv")
-
--- lazy
-map("n", "<leader>L", "<cmd>:Lazy<cr>")
-
-map("n", "<leader>xl", "<cmd>lopen<cr>")
-map("n", "<leader>xq", "<cmd>copen<cr>")
-
-if not has("trouble.nvim") then
-  map("n", "[q", vim.cmd.cprev)
-  map("n", "]q", vim.cmd.cnext)
-end
-
--- highlights under cursor
-if vim.fn.has("nvim-0.9.0") == 1 then
-  map("n", "<leader>ui", vim.show_pos)
-end
-
--- windows
-map("n", "<leader>ww", "<C-W>p")
-map("n", "<leader>wd", "<C-W>c")
-map("n", "<leader>w-", "<C-W>s")
-map("n", "<leader>w|", "<C-W>v")
-map("n", "<leader>-", "<C-W>s")
-map("n", "<leader>|", "<C-W>v")
-
 -- tabs
 map("n", "<leader><tab>l", "<cmd>tablast<cr>")
 map("n", "<leader><tab>f", "<cmd>tabfirst<cr>")
@@ -126,6 +101,3 @@ map("n", "<leader><tab><tab>", "<cmd>tabnew<cr>")
 map("n", "]<tab>", "<cmd>tabnext<cr>")
 map("n", "<leader><tab>d", "<cmd>tabclose<cr>")
 map("n", "[<tab>", "<cmd>tabprevious<cr>")
-
--- lsp
-map("n", "<leader>lF", "<cmd>lua vim.lsp.buf.format()<cr>")
