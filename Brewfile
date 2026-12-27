@@ -1,222 +1,98 @@
+tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "fsouza/prettierd"
-tap "homebrew/bundle"
-tap "homebrew/services"
-tap "jesseduffield/lazygit"
-tap "koekeishiya/formulae"
-
+tap "gamedevcloudy/tools", "https://github.com/gamedevCloudy/homebrew-tools"
+tap "maazsiddiqi/tap", "https://github.com/MaazSiddiqi/homebrew-tap"
+tap "planetscale/tap"
+tap "teamookla/speedtest"
+tap "withgraphite/tap"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
-# Python code formatter
-brew "black"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
 # Core application library for C
 brew "glib"
-# AST-based pattern checker for JavaScript
-brew "eslint"
+# Zstandard is a real-time compression algorithm
+brew "zstd"
+# TIFF library and utilities
+brew "libtiff"
+# OpenType text shaping engine
+brew "harfbuzz"
+# Versatile and fast Unicode/ASCII/ANSI graphics renderer
+brew "chafa"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
 # Command-line fuzzy finder written in Go
 brew "fzf"
-# Zstandard is a real-time compression algorithm
-brew "zstd"
-# GNU compiler collection
-brew "gcc"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
 brew "git"
-# Open source programming language to build simple/reliable/efficient software
-brew "go"
-# Improved top (interactive process viewer)
-brew "htop"
-# Interactive environments for writing and running code
-brew "jupyterlab"
-# Lazier way to manage everything docker
-brew "lazydocker"
-# Terminal file manager
-brew "lf"
-# TIFF library and utilities
-brew "libtiff"
-# Next-gen compiler infrastructure
-brew "llvm"
-# Powerful, lightweight programming language
-brew "lua"
-# Development kit for the Java programming language
-brew "openjdk"
-# Java-based project management
-brew "maven"
-# Open source relational database management system
-brew "mysql"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Deep clean and optimize your Mac
+brew "mole"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# Optimized BLAS library
-brew "openblas"
-# Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
-brew "prettier"
-# Static type checker for Python
-brew "pyright"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# PAM module for reattaching to the user's GUI (Aqua) session
+brew "pam-reattach"
+# Fast, disk space efficient package manager
+brew "pnpm"
 # Interpreted, interactive, object-oriented programming language
-brew "python@3.11"
+brew "python@3.15"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
-# Opinionated Lua code formatter
-brew "stylua"
-# Programmatically correct mistyped console commands
-brew "thefuck"
 # Terminal multiplexer
 brew "tmux"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
 # Internet file retriever
 brew "wget"
-# JavaScript package manager
-brew "yarn"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Fish shell like syntax highlighting for zsh
+# Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-# prettier, on SPEED!
-brew "fsouza/prettierd/prettierd"
-# A simple terminal UI for git commands, written in Go
-brew "jesseduffield/lazygit/lazygit"
-# Simple hotkey-daemon for macOS.
-brew "koekeishiya/formulae/skhd"
-# A tiling window manager for macOS based on binary space partitioning.
-brew "koekeishiya/formulae/yabai"
-# Password manager that keeps all passwords secure behind one password
-cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
-# Video calls designed for energy, ideas and action
-cask "around"
-# Write, edit, and chat about your code with AI
-cask "cursor"
+# Chromium-based web browser with a vertical tab sidebar
+cask "ardia"
+# Terminal-based AI coding assistant
+cask "claude-code"
 # Voice and text chat software
 cask "discord"
-# App to build and share containerised applications and microservices
-cask "docker"
-# Collaborative team software
-cask "figma"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Terminal emulator as alternative to Apple's Terminal app
-cask "iterm2"
-# Provides updates to various Microsoft products
-cask "microsoft-auto-update"
-# Spreadsheet software
-cask "microsoft-excel"
-# Email client
-cask "microsoft-outlook"
-# Presentation software
-cask "microsoft-powerpoint"
-# Word processor
-cask "microsoft-word"
-# App to write, plan, collaborate, and get organised
-cask "notion"
-# Calendar for professionals and teams
-cask "notion-calendar"
+# Web browser
+cask "google-chrome"
+# Free and open-source media player
+cask "iina"
 # Control your tools with a few keystrokes
 cask "raycast"
-# Team communication and collaboration software
-cask "slack"
 # Music streaming service
 cask "spotify"
-# GPU-accelerated cross-platform terminal emulator and multiplexer
-cask "wezterm"
-# Video communication and virtual meeting platform
-cask "zoom"
-vscode "1nvitr0.invert-if"
-vscode "1yib.rust-bundle"
-vscode "aaron-bond.better-comments"
-vscode "albert.tabout"
-vscode "anysphere.pyright"
-vscode "bradlc.vscode-tailwindcss"
-vscode "burkeholland.simple-react-snippets"
-vscode "catppuccin.catppuccin-vsc"
-vscode "chaitanyashahare.lazygit"
-vscode "chakrounanas.turbo-console-log"
-vscode "chouzz.vscode-better-align"
-vscode "christian-kohler.npm-intellisense"
-vscode "cschlosser.doxdocgen"
-vscode "dan-c-underwood.arm"
-vscode "dbaeumer.vscode-eslint"
-vscode "devsense.composer-php-vscode"
-vscode "devsense.intelli-php-vscode"
-vscode "devsense.phptools-vscode"
-vscode "devsense.profiler-php-vscode"
-vscode "dotjoshjohnson.xml"
-vscode "dsznajder.es7-react-js-snippets"
-vscode "dustypomerleau.rust-syntax"
-vscode "eamodio.gitlens"
-vscode "esbenp.prettier-vscode"
-vscode "fill-labs.dependi"
-vscode "formulahendry.auto-rename-tag"
-vscode "github.vscode-pull-request-github"
-vscode "golang.go"
-vscode "harry-ross-software.c-snippets"
-vscode "heybourn.headwind"
-vscode "jdinhlife.gruvbox"
-vscode "juanblanco.solidity"
-vscode "leetcode.vscode-leetcode"
-vscode "madhavd1.javadoc-tools"
-vscode "mariusalchimavicius.json-to-ts"
-vscode "mechatroner.rainbow-csv"
-vscode "meganrogge.template-string-converter"
-vscode "ms-azuretools.vscode-docker"
-vscode "ms-dotnettools.vscode-dotnet-runtime"
-vscode "ms-python.black-formatter"
-vscode "ms-python.debugpy"
-vscode "ms-python.python"
-vscode "ms-python.vscode-pylance"
-vscode "ms-toolsai.jupyter"
-vscode "ms-toolsai.jupyter-renderers"
-vscode "ms-toolsai.vscode-jupyter-cell-tags"
-vscode "ms-toolsai.vscode-jupyter-slideshow"
-vscode "ms-vscode-remote.remote-containers"
-vscode "ms-vscode-remote.remote-ssh"
-vscode "ms-vscode-remote.remote-ssh-edit"
-vscode "ms-vscode.cmake-tools"
-vscode "ms-vscode.cpptools"
-vscode "ms-vscode.cpptools-extension-pack"
-vscode "ms-vscode.cpptools-themes"
-vscode "ms-vscode.makefile-tools"
-vscode "ms-vscode.remote-explorer"
-vscode "ms-vscode.vscode-typescript-next"
-vscode "ms-vsliveshare.vsliveshare"
-vscode "panicbit.cargo"
-vscode "paulshen.paul-typescript-toolkit"
-vscode "planbcoding.vscode-react-refactor"
-vscode "pnp.polacode"
-vscode "prisma.prisma"
-vscode "rangav.vscode-thunder-client"
-vscode "rebornix.scheme"
-vscode "redhat.java"
-vscode "redhat.vscode-xml"
-vscode "richie5um2.vscode-sort-json"
-vscode "ritwickdey.liveserver"
-vscode "rust-lang.rust-analyzer"
-vscode "sleistner.vscode-fileutils"
-vscode "streetsidesoftware.code-spell-checker"
-vscode "sumneko.lua"
-vscode "tamasfe.even-better-toml"
-vscode "tomoki1207.pdf"
-vscode "twxs.cmake"
-vscode "tyriar.sort-lines"
-vscode "vadimcn.vscode-lldb"
-vscode "visualstudioexptteam.intellicode-api-usage-examples"
-vscode "visualstudioexptteam.vscodeintellicode"
-vscode "vscjava.vscode-gradle"
-vscode "vscjava.vscode-java-debug"
-vscode "vscjava.vscode-java-pack"
-vscode "vscjava.vscode-java-test"
-vscode "vscjava.vscode-maven"
-vscode "vscode-icons-team.vscode-icons"
-vscode "vscodevim.vim"
-vscode "wix.vscode-import-cost"
-vscode "yoavbls.pretty-ts-errors"
-vscode "zainchen.json"
-vscode "zhuangtongfa.material-theme"
+# Third-party taps. "trusted" lets Homebrew load just that package.
+brew "asmvik/formulae/skhd", trusted: true
+brew "asmvik/formulae/yabai", trusted: true
+brew "fsouza/prettierd/prettierd", trusted: true
+brew "gamedevcloudy/tools/luffy", trusted: true
+brew "maazsiddiqi/tap/zen", trusted: true
+brew "planetscale/tap/pscale", trusted: true
+brew "teamookla/speedtest/speedtest", trusted: true
+brew "withgraphite/tap/graphite", trusted: true

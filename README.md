@@ -5,6 +5,7 @@
 - [Getting Started](#getting-started)
   - [Bootstrap and autoconfigure](#bootstrap-and-autoconfigure)
   - [Manual Install](#manual-install)
+  - [After installing](#after-installing)
 - [References and Honorable Mentions](#references-and-honorable-mentions)
 <!--toc:end-->
 
@@ -56,6 +57,15 @@ cd /path/to/repo
 ```
 
 The install script, `install.sh`, takes care of implementing the configurations. All the configuration files are symlinked to their respective positions, and downloads the formulas and casks listed in the `Brewfile`.
+
+### After installing
+
+- Run `scripts/macos.sh` for the macOS settings, firewall and Touch ID for `sudo`
+- Start the window manager with `yabai --start-service` and `skhd --start-service`, then allow both under System Settings > Privacy & Security > Accessibility. Skip this if they already run.
+- Import `.config/chrome/vimium/rc.json` in Vimium's options
+- Open Raycast once and turn on launch at login
+
+Run `scripts/brewsave.sh` after installing or removing Homebrew packages to update the `Brewfile`.
 
 ## References and Honorable Mentions
 
