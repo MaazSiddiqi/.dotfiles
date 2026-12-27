@@ -49,7 +49,7 @@ brew "maven"
 # Open source relational database management system
 brew "mysql"
 # Ambitious Vim-fork focused on extensibility and agility
-brew "neovim", args: ["HEAD"]
+brew "neovim"
 # Optimized BLAS library
 brew "openblas"
 # Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
