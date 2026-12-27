@@ -29,6 +29,7 @@ return {
         mode.c = { fg = fg, bg = "NONE" }
       end
       opts.options.theme = theme
+      opts.sections.lualine_z = {} -- no clock
     end,
   },
 }
